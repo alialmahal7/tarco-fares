@@ -170,7 +170,7 @@ function render() {
     if (back && !used.has(back.r)) { used.add(back.r); pairs.push([x, back]); } else pairs.push(d === x.g ? [null, x] : [x, null]);
   });
   const w = want(); const hit = (x) => x && x.rows.some((y) => w.includes(String(y.c).toUpperCase()));
-  const shown = w.length ? pairs.filter(([a, b]) => hit(a) || hit(b)) : pairs;
+  const shown = w.length ? pairs.filter(([a, b]) => hit(a) || hit(b)) : pairs.slice();
   if (pairs.length && !shown.length) { $("out").className = "state"; $("out").textContent = "No route here has class " + w.join(" / ") + "."; return; }
   pairs.length = 0; pairs.push(...shown);
   if (!pairs.length) { $("out").className = "state"; $("out").textContent = q ? "No route matches “" + $("q").value.trim() + "”." : "No fares for this station yet."; return; }
